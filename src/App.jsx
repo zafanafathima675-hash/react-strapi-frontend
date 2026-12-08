@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:1337";
+const API = import.meta.env.VITE_STRAPI_URL || "http://localhost:1337";
 
 const SAMPLE = [
   { id: 1, name: "Wireless Headphones", price: 2499 },
@@ -45,9 +45,12 @@ export default function App() {
   }, []);
 
   const getImg = (p) => {
-    const img = Array.isArray(p.image) ? p.image[0] : p.image;
-    return img?.url ? API + img.url : `https://placehold.co/400x300?text=${encodeURIComponent(p.name)}`;
-  };
+  const img = Array.isArray(p.image) ? p.image[0] : p.image;
+
+  return img?.url
+    ? `${API}${img.url}`
+    : `https://placehold.co/400x300?text=${encodeURIComponent(p.name)}`;
+};
 
   const subscribe = (e) => {
     e.preventDefault();
@@ -72,7 +75,7 @@ export default function App() {
 
       {/* Hero */}
       <section id="home" className="hero">
-        <h1>Ungalukku Pidichathu Ellam Inge</h1>
+        <h1>All Products are in One Place</h1>
         <p>Best quality products, best price, fast delivery.</p>
         <a href="#products" className="btn">Shop Now</a>
       </section>
